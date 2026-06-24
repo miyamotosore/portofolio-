@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafi Azmi Syuja Ryan — Pro Portofolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+        :root {
+            /* Dark Mode Variables (Default) */
+            --bg: #070913;
+            --surface: #0f1326;
+            --surface-accent: #171d3a;
+            --primary: #ff4757; 
+            --secondary: #00f2fe; 
+            --accent: #9b51e0; 
+            --text: #f8fafc;
+            --text-muted: #64748b;
+            --neon-green: #00ff88;
+            --terminal-bg: #05070f;
+            --navbar-bg: rgba(15, 19, 38, 0.75);
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="light"] {
+            /* Light Mode Variables */
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-accent: #e2e8f0;
+            --primary: #e11d48; 
+            --secondary: #0891b2; 
+            --accent: #7c3aed; 
+            --text: #0f172a;
+            --text-muted: #475569;
+            --neon-green: #16a34a;
+            --terminal-bg: #0f172a;
+            --navbar-bg: rgba(255, 255, 255, 0.8);
+            --shadow: rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 8rem 2rem 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Floating Navbar Component */
+        .navbar {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 4rem);
+            max-width: 1336px;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 2.5rem;
+            border-radius: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .control-btn {
+            background: var(--surface-accent);
+            border: 1px solid rgba(255,255,255,0.05);
+            color: var(--text);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .control-btn:hover {
+            border-color: var(--secondary);
+        }
+
+        /* Bento Grid Main Architecture */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+
+        .bento-box {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 28px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px var(--shadow);
+        }
+
+        .bento-box:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 242, 254, 0.2);
+            box-shadow: 0 30px 60px rgba(0, 242, 254, 0.05);
+        }
+
+        /* Spans Default (Desktop) */
+        .col-12 { grid-column: span 12; }
+        .col-8 { grid-column: span 8; }
+        .col-4 { grid-column: span 4; }
+
+        /* Profile Photo Component */
+        .avatar-container {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin-bottom: 1.5rem;
+        }
+
+        .avatar-glow {
+            position: absolute;
+            top: -4px; left: -4px; right: -4px; bottom: -4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 50%;
+            z-index: 1;
+            animation: rotateGlow 6s linear infinite;
+            filter: blur(4px);
+        }
+
+        .avatar-img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--surface-accent);
+            border-radius: 50%;
+            z-index: 2;
+            border: 3px solid var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .avatar-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .avatar-img span {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            display: block;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Live Code Terminal Component */
+        .terminal {
+            background: var(--terminal-bg);
+            border-radius: 20px;
+            padding: 1.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            margin-top: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .terminal-header { display: flex; gap: 8px; margin-bottom: 1.2rem; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-r { background: #ff5f56; }
+        .dot-y { background: #ffbd2e; }
+        .dot-g { background: #27c93f; }
+        .terminal-body { color: var(--secondary); font-size: 0.9rem; }
+        .terminal-input-line { display: flex; align-items: center; gap: 0.5rem; color: #fff; margin-top: 0.5rem; }
+        .terminal-input { background: transparent; border: none; color: var(--neon-green); font-family: inherit; font-size: inherit; outline: none; width: 100%; }
+
+        /* Timeline Styles */
+        .timeline { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem; }
+        .timeline-item { position: relative; padding-left: 1.5rem; border-left: 2px solid var(--surface-accent); }
+        .timeline-item::before { content: ''; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--secondary); box-shadow: 0 0 8px var(--secondary); }
+        .timeline-title { font-weight: 700; font-size: 1.1rem; color: var(--text); }
+        .timeline-meta { font-size: 0.85rem; color: var(--primary); margin-bottom: 0.4rem; font-weight: 600; }
+
+        /* Proyek Berjejer Horizontal */
+        .repo-horizontal-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .repo-card {
+            background: rgba(255,255,255,0.01);
+            border-radius: 22px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .repo-img-container {
+            width: 100%;
+            height: 240px;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: #090c15;
+        }
+
+        .repo-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .repo-card:hover .repo-img-container img {
+            transform: scale(1.03);
+        }
+
+        .repo-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .repo-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary);
+            background: rgba(0, 242, 254, 0.08);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            white-space: nowrap;
+        }
+
+        /* Layout Skill Horizontal Grid */
+        .skills-list-horizontal {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .progress-wrapper { 
+            width: 100%;
+        }
+        .progress-info { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.95rem; }
+        .progress-track { background: rgba(255,255,255,0.03); height: 6px; border-radius: 20px; overflow: hidden; }
+        .progress-bar { height: 100%; border-radius: 20px; width: 0; transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1); }
+
+        /* Python memakan 2 kolom penuh di paling bawah jika pada desktop */
+        .full-width-skill {
+            grid-column: span 2;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.2);
+            cursor: pointer;
+        }
+
+        .ghost-button {
+            display: inline-block;
+            color: var(--text);
+            text-decoration: none;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            border: 1px solid var(--surface-accent);
+            font-weight: 700;
+        }
+
+        /* STRICT RESPONSIVE BREAKPOINTS (Memperbaiki Layout Berantakan) */
+        @media (max-width: 1024px) {
+            .col-8, .col-4 { grid-column: span 12; }
+            body { padding: 7rem 1.5rem 3rem 1.5rem; }
+            .hero-title { font-size: 2.6rem; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 6rem 1rem 2rem 1rem; }
+            .navbar { width: calc(100% - 2rem); padding: 0.8rem 1.5rem; border-radius: 30px; top: 1rem; }
+            .nav-links { display: none; } /* Sembunyikan tautan teks di HP agar tidak menumpuk */
+            .hero-title { font-size: 2.1rem; }
+            
+            /* Paksa susunan internal menjadi 1 kolom vertikal rapi di HP */
+            .repo-horizontal-container { grid-template-columns: 1fr; gap: 1.2rem; }
+            .skills-list-horizontal { grid-template-columns: 1fr; gap: 1.2rem; }
+            .full-width-skill { grid-column: span 1; }
+            .repo-img-container { height: 180px; }
+            
+            .bento-box { padding: 1.8rem; border-radius: 24px; }
+            footer { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <nav class="navbar">
+        <a href="#" class="nav-logo">RAFI.DEV</a>
+        <ul class="nav-links">
+            <li><a href="#about" class="lang-target" data-id="Tentang" data-en="About">Tentang</a></li>
+            <li><a href="#projects" class="lang-target" data-id="Proyek" data-en="Projects">Proyek</a></li>
+            <li><a href="#skills" class="lang-target" data-id="Keahlian" data-en="Skills">Keahlian</a></li>
+            <li><a href="#contact" class="lang-target" data-id="Kontak" data-en="Contact">Kontak</a></li>
+        </ul>
+        <div class="nav-right">
+            <button class="control-btn" id="langToggle">🌐 EN</button>
+            <button class="control-btn" id="themeToggle">🌙 Dark</button>
+        </div>
+    </nav>
+
+    <div class="grid-container">
+
+        <main class="bento-box col-8">
+            <div class="avatar-container">
+                <div class="avatar-glow"></div>
+                <div class="avatar-img">
+                    <img id="mainAvatar" src="profile.jpg" alt="Rafi Azmi" onload="avatarSuccess()" onerror="avatarFail()">
+                    <span id="fallbackText">RA</span> 
+                </div>
+            </div>
+
+            <h1 class="hero-title lang-target" 
+                data-id="Saya <span class='gradient-text'>Rafi Azmi Syuja Ryan</span>. Menulis Logika Bersih, Membangun Sistem Andal."
+                data-en="I am <span class='gradient-text'>Rafi Azmi Syuja Ryan</span>. Writing Clean Logic, Building Robust Systems.">
+                Saya <span class="gradient-text">Rafi Azmi Syuja Ryan</span>. Menulis Logika Bersih, Membangun Sistem Andal.
+            </h1>
+            <p class="lang-target" style="color: var(--text-muted); font-size: 1.1rem; max-width: 92%; line-height: 1.7;"
+               data-id="Berusia 20 tahun. Pondasi rekayasa perangkat lunak saya dibangun sejak di SMK Tritech Informatika dan kini dipertajam melalui studi S1 Sistem Informasi di UMSU (Semester 4). Fokus saya berada pada efisiensi basis data, integrasi sistem, dan pengembangan fungsionalitas yang stabil."
+               data-en="20 years old. My software engineering foundation was built at SMK Tritech Informatika and is now being sharpened through Information Systems studies at UMSU (Semester 4). My focus lies in database efficiency, system integration, and stable feature development.">
+                Berusia 20 tahun. Pondasi rekayasa perangkat lunak saya dibangun sejak di SMK Tritech Informatika dan kini dipertajam melalui studi S1 Sistem Informasi di UMSU. Fokus saya berada pada efisiensi basis data, integrasi sistem, dan pengembangan fungsionalitas yang stabil.
+            </p>
+            
+            <div class="terminal">
+                <div class="terminal-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+                <div class="terminal-body" id="terminalOutput">
+                    // Ketik perintah & Enter / Type command & Enter: 'edu', 'contact', 'clear'
+                </div>
+                <div class="terminal-input-line"><span>&gt;</span><input type="text" class="terminal-input" id="terminalInput" placeholder="..." autofocus></div>
+            </div>
+        </main>
+
+        <aside class="bento-box col-4" id="about" style="background: linear-gradient(145deg, var(--surface) 0%, var(--surface-accent) 100%);">
+            <h2 class="lang-target" data-id="Tentang & Rekam Jejak" data-en="About & Timeline" style="font-size: 1.6rem; margin-bottom: 0.5rem;">Tentang & Rekam Jejak</h2>
+            <p class="lang-target" data-id="Perjalanan saya membangun kompetensi di bidang software development." data-en="My journey building competence in software development." style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Perjalanan saya membangun kompetensi di bidang software development.</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-title lang-target" data-id="Akademis & Riset Internal" data-en="Academic & Internal Research">Akademis & Riset Internal</div>
+                    <div class="timeline-meta">S1 Sistem Informasi - UMSU (2024 - Present)</div>
+                    <p class="lang-target" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;"
+                       data-id="Fokus pada pemodelan data relasional, arsitektur manajemen sistem informasi, serta optimalisasi algoritma back-end tingkat lanjut."
+                       data-en="Focus on relational data modeling, information system management architecture, and advanced back-end algorithm optimization.">
+                       Fokus pada pemodelan data relasional, arsitektur manajemen sistem informasi, serta optimalisasi algoritma back-end tingkat lanjut.
+                    </p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title lang-target" data-id="Fokus Terapan Rekayasa Perangkat Lunak" data-en="Applied Software Engineering Focus">Fokus Terapan Rekayasa Perangkat Lunak</div>
+                    <div class="timeline-meta">SMK Tritech Informatika (2021 - 2024)</div>
+                    <p class="lang-target" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;"
+                       data-id="Membangun fondasi pemrograman inti melalui OOP (Java Native), manajemen database lokal, serta pemahaman siklus hidup software (SDLC)."
+                       data-en="Building core programming foundations through OOP (Native Java), local database management, and understanding software development life cycle (SDLC).">
+                       Membangun fondasi pemrograman inti melalui OOP (Java Native), manajemen database lokal, serta pemahaman siklus hidup software (SDLC).
+                    </p>
+                </div>
+            </div>
+        </aside>
+
+        <section class="bento-box col-12" id="projects">
+            <h2 class="lang-target" data-id="Pengalaman Repositori" data-en="Repository Experience" style="font-size: 1.8rem; margin-bottom: 0.5rem;">Pengalaman Repositori</h2>
+            <p class="lang-target" data-id="Dua proyek utama riil yang merepresentasikan keahlian arsitektur web saya." data-en="Two real core projects representing my web architecture expertise." style="color: var(--text-muted); font-size: 0.95rem;">Dua proyek utama riil yang merepresentasikan keahlian arsitektur web saya.</p>
+            
+            <div class="repo-horizontal-container">
+                <div class="repo-card">
+                    <div class="repo-img-container">
+                        <img src="futsal.png" alt="Futsal Connect Screenshot" onerror="this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=600&auto=format&fit=crop&q=60';">
+                    </div>
+                    <div>
+                        <div class="repo-header-flex">
+                            <h3 style="font-size: 1.2rem; color: var(--text);">Futsal Connect</h3>
+                            <div class="repo-badge">Web Application</div>
+                        </div>
+                        <p class="lang-target" style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem;"
+                           data-id="Aplikasi penyewaan lapangan futsal online modern berbasis web yang menangani sinkronisasi jadwal real-time untuk mencegah double-booking. Dilengkapi halaman pemilihan jenis lapangan dinamis, manajemen dasbor admin, dan opsi pembayaran."
+                           data-en="Modern web-based futsal field rental application handling real-time schedule synchronization to prevent double-booking. Features dynamic court selection, admin dashboard control, and payment processing.">
+                            Aplikasi penyewaan lapangan futsal online modern berbasis web yang menangani sinkronisasi jadwal secara real-time untuk mencegah double-booking. Dilengkapi halaman pemilihan jenis lapangan dinamis, manajemen dasbor admin, dan opsi pembayaran.
+                        </p>
+                    </div>
+                    <div style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; margin-top: auto;">PHP Full-Stack / MySQL / Bootstrap</div>
+                </div>
+
+                <div class="repo-card">
+                    <div class="repo-img-container">
+                        <img src="medicura.png" alt="MediCura Apotek Screenshot" onerror="this.src='https://images.unsplash.com/photo-1586015555751-63bb77f4322a?w=600&auto=format&fit=crop&q=60';">
+                    </div>
+                    <div>
+                        <div class="repo-header-flex">
+                            <h3 style="font-size: 1.2rem; color: var(--text);">MediCura — Apotek Online</h3>
+                            <div class="repo-badge" style="color: var(--primary); background: rgba(255, 71, 87, 0.08);">Web Platform</div>
+                        </div>
+                        <p class="lang-target" style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem;"
+                           data-id="Platform layanan kesehatan dan apotek online responsif berskala profesional. Menyediakan alur pemesanan obat yang aman, katalog produk medis terstruktur, sistem ulasan kepuasan pelanggan, serta UI/UX bernuansa gelap yang presisi."
+                           data-en="Responsive professional online healthcare and pharmacy platform. Provides secure medication ordering flows, structured medical product catalogs, customer satisfaction feedback loops, and highly precise dark UI/UX implementation.">
+                            Platform layanan kesehatan dan apotek online responsif berskala profesional. Menyediakan alur pemesanan obat yang aman, katalog produk medis terstruktur, sistem ulasan kepuasan pelanggan, serta UI/UX bernuansa gelap yang presisi.
+                        </p>
+                    </div>
+                    <div style="color: var(--primary); font-size: 0.85rem; font-weight: 700; margin-top: auto;">HTML5 / CSS3 Layout / JavaScript / Back-End Core</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bento-box col-12" id="skills">
+            <h2 class="lang-target" data-id="Penguasaan Arsitektur Kode" data-en="Code Architecture Mastery" style="font-size: 1.8rem; margin-bottom: 0.5rem;">Penguasaan Arsitektur Kode</h2>
+            <p class="lang-target" data-id="Distribusi keahlian berdasarkan jam terbang implementasi proyek nyata." data-en="Skill distribution based on hands-on deployment flight hours in real projects." style="color: var(--text-muted); font-size: 0.95rem;">Distribusi keahlian berdasarkan jam terbang implementasi proyek nyata.</p>
+
+            <div class="skills-list-horizontal">
+                <div class="progress-wrapper">
+                    <div class="progress-info"><span>PHP (Server-Side Logic)</span><span style="color: var(--secondary);">87%</span></div>
+                    <div class="progress-track"><div class="progress-bar" data-width="87%" style="background: linear-gradient(90deg, var(--accent), var(--secondary)); box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);"></div></div>
+                </div>
+                
+                <div class="progress-wrapper">
+                    <div class="progress-info"><span>Java (OOP & Structured Systems)</span><span style="color: var(--primary);">83%</span></div>
+                    <div class="progress-track"><div class="progress-bar" data-width="83%" style="background: linear-gradient(90deg, #f12711, var(--primary)); box-shadow: 0 0 10px rgba(255, 71, 87, 0.4);"></div></div>
+                </div>
+                
+                <div class="progress-wrapper">
+                    <div class="progress-info"><span>Android Studio (Native SDK Development)</span><span style="color: #ff6b6b;">79%</span></div>
+                    <div class="progress-track"><div class="progress-bar" data-width="79%" style="background: linear-gradient(90deg, #ff6b6b, #ff8e8e); box-shadow: 0 0 10px rgba(255, 107, 107, 0.4);"></div></div>
+                </div>
+                
+                <div class="progress-wrapper">
+                    <div class="progress-info"><span>SQL (Database Tuning & Normalization)</span><span style="color: var(--neon-green);">81%</span></div>
+                    <div class="progress-track"><div class="progress-bar" data-width="81%" style="background: linear-gradient(90deg, #00b4db, var(--neon-green)); box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);"></div></div>
+                </div>
+                
+                <div class="progress-wrapper">
+                    <div class="progress-info"><span>JavaScript (ES6 DOM Interactions)</span><span style="color: #f1c40f;">74%</span></div>
+                    <div class="progress-track"><div class="progress-bar" data-width="74%" style="background: linear-gradient(90deg, #f1c40f, #f39c12); box-shadow: 0 0 10px rgba(241, 196, 15, 0.3);"></div></div>
+                </div>
+                
+                <div class="progress-wrapper">
+                    <div class="progress-info"><span>HTML5 & CSS3 (Layout Engineering)</span><span style="color: var(--secondary);">76%</span></div>
+                    <div class="progress-track"><div class="progress-bar" data-width="76%" style="background: linear-gradient(90deg, var(--accent), var(--secondary));"></div></div>
+                </div>
+                
+                <div class="progress-wrapper full-width-skill">
+                    <div class="progress-info"><span>Python (Script Automation & Algorithms)</span><span style="color: #ff79c6;">68%</span></div>
+                    <div class="progress-track"><div class="progress-bar" data-width="68%" style="background: linear-gradient(90deg, #ffb86c, #ff79c6);"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bento-box col-12" id="contact" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: radial-gradient(circle at top right, var(--surface-accent), var(--surface));">
+            <div>
+                <h2 class="lang-target" data-id="Mari Membangun Sesuatu yang Hebat Bersama" data-en="Let's Build Something Great Together" style="font-size: 2rem; margin-bottom: 0.5rem;">Mari Membangun Sesuatu yang Hebat Bersama</h2>
+                <p class="lang-target" data-id="Saya terbuka untuk diskusi teknis, kolaborasi proyek, atau tantangan rekayasa perangkat lunak baru." data-en="I am open for technical discussions, project collaborations, or new software engineering challenges." style="color: var(--text-muted); max-width: 600px;">Saya terbuka untuk diskusi teknis, kolaborasi proyek, atau tantangan rekayasa perangkat lunak baru.</p>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 1.2rem;">
+                <a href="https://wa.me/6281533736015" target="_blank" class="cta-button lang-target" data-id="Hubungi via WhatsApp" data-en="Contact via WhatsApp">Hubungi via WhatsApp</a>
+                <a href="https://github.com/miyamotosore" target="_blank" class="ghost-button lang-target" data-id="Eksplorasi GitHub" data-en="Explore GitHub">Eksplorasi GitHub</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Avatar Fallback Logic Engine
+        function avatarSuccess() {
+            document.getElementById('mainAvatar').style.display = 'block';
+            document.getElementById('fallbackText').style.display = 'none';
+        }
+
+        function avatarFail() {
+            document.getElementById('mainAvatar').style.display = 'none';
+            document.getElementById('fallbackText').style.display = 'block';
+        }
+
+        // Progress Bars Animation
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.progress-bar').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+            }, 200);
+        });
+
+        // Theme Switcher Engine
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', newTheme);
+            themeToggle.innerText = newTheme === 'dark' ? '🌙 Dark' : '☀️ Light';
+        });
+
+        // Multi-Language Switching Engine
+        let currentLang = 'id';
+        const langToggle = document.getElementById('langToggle');
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'id' ? 'en' : 'id';
+            langToggle.innerText = currentLang === 'id' ? '🌐 EN' : '🌐 ID';
+            
+            document.querySelectorAll('.lang-target').forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+        });
+
+        // Terminal Simulator
+        const terminalInput = document.getElementById('terminalInput');
+        const terminalOutput = document.getElementById('terminalOutput');
+        terminalInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const cmd = this.value.trim().toLowerCase();
+                let reply = '';
+
+                if (cmd === 'edu') {
+                    reply = currentLang === 'id' 
+                        ? '<br>🎓 <strong>Pendidikan:</strong><br>• S1 Sistem Informasi - UMSU<br>• SMK Tritech Informatika - RPL'
+                        : '<br>🎓 <strong>Education:</strong><br>• B.S. Information Systems - UMSU<br>• SMK Tritech Informatika - Software Engineering';
+                } else if (cmd === 'contact') {
+                    reply = '<br>📞 <strong>WhatsApp:</strong> 0815 3373 6015<br>📍 Medan, Indonesia.';
+                } else if (cmd === 'clear') {
+                    terminalOutput.innerHTML = '';
+                    this.value = '';
+                    return;
+                } else if (cmd !== '') {
+                    reply = `<br>❌ Command "${cmd}" not found / tidak terdaftar.`;
+                }
+
+                terminalOutput.innerHTML += `<br>guest@rafiasr:~# ${cmd}${reply}<br>`;
+                this.value = '';
+                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>
